@@ -1,0 +1,22 @@
+# Node modules
+frontend/node_modules/
+
+# Python virtual env
+backend/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+db.sqlite3
+
+# Environment variables
+.env
+
+# Build folders
+dist/
+build/
+
+# VS Code
+.vscode/
