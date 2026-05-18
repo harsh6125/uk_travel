@@ -1,24 +1,67 @@
 function Navbar() {
   return (
-    <nav className="absolute top-0 left-0 w-full z-50">
-      <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between text-white">
+    <nav
+      className="
+        fixed
+        top-0
+        left-0
+        w-full
+        z-50
+        bg-black/30
+        backdrop-blur-md
+      "
+    >
+      <div
+        className="
+          max-w-7xl
+          mx-auto
+          px-6
+          py-5
+          flex
+          justify-between
+          items-center
+        "
+      >
+        {/* Logo */}
+        <a
+          href="/"
+          className="
+    text-3xl
+    font-bold
+    text-white
+  "
+        >
+          DevBhumi Travels
+        </a>
 
-        <h1 className="text-2xl font-bold tracking-wide">
-          TravelYatra
-        </h1>
+        {/* Nav Links */}
 
-        <div className="hidden md:flex gap-8 font-medium">
-          <a href="#">Home</a>
-          <a href="#">Tours</a>
-          <a href="#">Destinations</a>
-          <a href="#">Gallery</a>
-          <a href="#">Contact</a>
+        <div
+          className="
+            hidden
+            md:flex
+            items-center
+            gap-8
+            text-white
+            font-medium
+          "
+        >
+          <a href="/" className="hover:text-cyan-300 transition">
+            Home
+          </a>
+
+          <a href="#tours" className="hover:text-cyan-300 transition">
+            Tours
+          </a>
+
+          <a href="#destinations" className="hover:text-cyan-300 transition">
+            Destinations
+          </a>
+
+          <a href="#footer" className="hover:text-cyan-300 transition">
+            Contact
+          </a>
         </div>
-
-        <button className="bg-cyan-500 hover:bg-cyan-600 px-5 py-2 rounded-full text-sm font-semibold transition">
-          Explore Tours
-        </button>
-
       </div>
     </nav>
   );

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 function TourCard({ tour }) {
-    return (
-        <div
-            className="
+  return (
+    <div
+      className="
         bg-white
         rounded-3xl
         overflow-hidden
@@ -12,89 +12,89 @@ function TourCard({ tour }) {
         transition
         duration-300
       "
-        >
-            {/* Tour Image */}
+    >
+      {/* Tour Image */}
 
-            <img
-                src={tour.image}
-                alt={tour.title}
-                className="
+      <img
+        src={tour.image}
+        alt={tour.title}
+        className="
           w-full
           h-72
           object-cover
         "
-            />
+      />
 
-            {/* Content */}
+      {/* Content */}
 
-            <div className="p-6">
-                <p
-                    className="
+      <div className="p-6">
+        <p
+          className="
             text-cyan-600
             text-sm
             font-medium
             mb-2
           "
-                >
-                    {tour.location}
-                </p>
+        >
+          {tour.location}
+        </p>
 
-                <h3
-                    className="
+        <h3
+          className="
             text-2xl
             font-bold
             mb-4
             text-gray-800
           "
-                >
-                    {tour.title}
-                </h3>
+        >
+          {tour.title}
+        </h3>
 
-                <p
-                    className="
+        <p
+          className="
             text-gray-600
             mb-4
             line-clamp-3
           "
-                >
-                    {tour.description}
-                </p>
+        >
+          {tour.description}
+        </p>
 
-                <div
-                    className="
+        <div
+          className="
             flex
             items-center
             justify-between
           "
-                >
-                    <p
-                        className="
+        >
+          <p
+            className="
               text-xl
               font-bold
               text-gray-900
             "
-                    >
-                        ₹{tour.price}
-                    </p>
+          >
+            ₹{tour.price}
+          </p>
 
-                    <Link
-                        to={`/tour/${tour.id}`}
-                        className="
-              bg-cyan-500
-              hover:bg-cyan-600
-              text-white
-              px-5
-              py-2
-              rounded-full
-              transition
-            "
-                    >
-                        Explore
-                    </Link>
-                </div>
-            </div>
+          <Link
+            to={`/tour/${tour.id}`}
+            className="
+    bg-cyan-500
+    hover:bg-cyan-600
+    text-white
+    px-5
+    py-2
+    rounded-full
+    transition
+  "
+          >
+            Explore
+          </Link>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
 
 export default TourCard;

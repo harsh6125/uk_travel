@@ -1,47 +1,68 @@
 from django.shortcuts import render
-from rest_framework.decorators import api_view
+
 from rest_framework.response import Response
 from rest_framework import status
+
+from rest_framework.permissions import (
+    IsAuthenticated
+)
+
+from rest_framework.decorators import (
+    api_view,
+    permission_classes
+)
+
 from .models import Tour
 from .serializers import TourSerializer
 
 
-@api_view(['GET', 'POST'])
+
+# GET ALL TOURS
+
+@api_view(['GET'])
 def tours(request):
 
-    # GET ALL TOURS
-    if request.method == 'GET':
+    tours = Tour.objects.all()
 
-        tours = Tour.objects.all()
+    serializer = TourSerializer(
+        tours,
+        many=True
+    )
 
-        serializer = TourSerializer(
-            tours,
-            many=True
-        )
+    return Response(serializer.data)
 
-        return Response(serializer.data)
 
-    # CREATE TOUR
-    elif request.method == 'POST':
 
-        serializer = TourSerializer(
-            data=request.data
-        )
+# CREATE TOUR
 
-        if serializer.is_valid():
+@api_view(['POST'])
 
-            serializer.save()
+@permission_classes([IsAuthenticated])
 
-            return Response(
-                serializer.data,
-                status=status.HTTP_201_CREATED
-            )
+def create_tour(request):
+
+    serializer = TourSerializer(
+        data=request.data
+    )
+
+    if serializer.is_valid():
+
+        serializer.save()
 
         return Response(
-            serializer.errors,
-            status=status.HTTP_400_BAD_REQUEST
+            serializer.data,
+            status=status.HTTP_201_CREATED
         )
-    
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST
+    )
+
+
+
+# SINGLE TOUR
+
 @api_view(['GET'])
 def single_tour(request, pk):
 
